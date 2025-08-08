@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arab Town - سيرفر الحياة الواقعية</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --secondary-gradient: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            --accent-gradient: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            --dark-gradient: linear-gradient(135deg, #0c0c0c 0%, #1a1a2e 50%, #16213e 100%);
+            --gold-gradient: linear-gradient(135deg, #ffd700 0%, #ffed4a 100%);
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: var(--dark-gradient);
+            color: #fff;
+            line-height: 1.8;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(120, 119, 198, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(255, 119, 198, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 40% 40%, rgba(120, 219, 255, 0.1) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+        }
+
+        .header {
+            text-align: center;
+            padding: 60px 0;
+            background: rgba(255, 255, 255, 0.02);
+            backdrop-filter: blur(20px);
+            border-radius: 30px;
+            margin-bottom: 40px;
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+            overflow: hidden;
+            box-shadow: 
+                0 20px 40px rgba(0,0,0,0.4),
+                inset 0 1px 0 rgba(255,255,255,0.2);
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: conic-gradient(from 0deg at 50% 50%, transparent 0deg, rgba(255,215,0,0.1) 60deg, transparent 120deg, rgba(147,51,234,0.1) 180deg, transparent 240deg, rgba(59,130,246,0.1) 300deg, transparent 360deg);
+            animation: rotate 20s linear infinite;
+        }
+
+        @keyframes rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .logo {
+            width: 150px;
+            height: 150px;
+            margin: 0 auto 30px;
+            background: var(--gold-gradient);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 64px;
+            font-weight: 900;
+            color: white;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.5);
+            box-shadow: 
+                0 20px 40px rgba(255,215,0,0.3),
+                0 0 0 10px rgba(255,255,255,0.1),
+                0 0 0 20px rgba(255,255,255,0.05);
+            position: relative;
+            z-index: 2;
+            animation: logoFloat 3s ease-in-out infinite;
+        }
+
+        @keyframes logoFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .collaboration {
+            font-size: 1.4em;
+            font-weight: 600;
+            background: var(--gold-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 25px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            position: relative;
+            z-index: 2;
+            animation: shimmer 2s ease-in-out infinite;
+        }
+
+        @keyframes shimmer {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.8; }
+        }
+
+        .header h1 {
+            font-size: 4.5em;
+            font-weight: 900;
+            margin-bottom: 15px;
+            background: linear-gradient(45deg, #fff, #f0f0f0, #fff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 0 50px rgba(255,255,255,0.5);
+            position: relative;
+            z-index: 2;
+            letter-spacing: 2px;
+        }
+
+        .subtitle {
+            font-size: 1.6em;
+            font-weight: 400;
+            color: #e0e0e0;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            position: relative;
+            z-index: 2;
+        }
+
+        .section {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(25px);
+            border-radius: 25px;
+            padding: 40px;
+            margin: 40px 0;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            box-shadow: 
+                0 15px 35px rgba(0,0,0,0.3),
+                inset 0 1px 0 rgba(255,255,255,0.1);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+            transition: left 0.5s;
+        }
+
+        .section:hover::before {
+            left: 100%;
+        }
+
+        .section:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 
+                0 25px 50px rgba(0,0,0,0.4),
+                0 0 50px rgba(255,215,0,0.1);
+            border-color: rgba(255,215,0,0.3);
+        }
+
+        .section h2 {
+            font-size: 2.8em;
+            font-weight: 700;
+            margin-bottom: 35px;
+            text-align: center;
+            background: var(--gold-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            position: relative;
+            z-index: 1;
+        }
+
+        .section h2::after {
+            content: '';
+            display: block;
+            width: 150px;
+            height: 4px;
+            background: var(--gold-gradient);
+            margin: 15px auto;
+            border-radius: 2px;
+            box-shadow: 0 0 20px rgba(255,215,0,0.5);
+        }
+
+        .rules-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(600px, 1fr));
+            gap: 40px;
+            margin-top: 40px;
+        }
+
+        .rules-section {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 35px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .rules-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--accent-gradient);
+        }
+
+        .rules-section h3 {
+            font-size: 2.2em;
+            font-weight: 700;
+            background: var(--secondary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+
+        .rule-item {
+            background: rgba(255, 255, 255, 0.08);
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 15px;
+            border-right: 5px solid transparent;
+            border-image: var(--gold-gradient) 1;
+            transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            font-size: 1.1em;
+            font-weight: 500;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .rule-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,215,0,0.1), transparent);
+            transition: left 0.3s;
+        }
+
+        .rule-item:hover::before {
+            left: 100%;
+        }
+
+        .rule-item:hover {
+            background: rgba(255, 255, 255, 0.12);
+            transform: translateX(-10px) scale(1.02);
+            box-shadow: 
+                0 10px 25px rgba(0,0,0,0.2),
+                0 0 20px rgba(255,215,0,0.2);
+        }
+
+        .rule-number {
+            background: var(--gold-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 700;
+            margin-left: 15px;
+            font-size: 1.2em;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .about-card {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 35px;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .about-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(120,219,255,0.1) 0%, transparent 70%);
+            transform: scale(0);
+            transition: transform 0.4s;
+        }
+
+        .about-card:hover::before {
+            transform: scale(1);
+        }
+
+        .about-card:hover {
+            transform: translateY(-15px) rotateX(5deg);
+            box-shadow: 
+                0 20px 40px rgba(0,0,0,0.4),
+                0 0 30px rgba(120,219,255,0.2);
+            border-color: rgba(120,219,255,0.3);
+        }
+
+        .about-card h4 {
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-size: 1.6em;
+            font-weight: 700;
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .about-card p {
+            color: #e8e8e8;
+            line-height: 1.8;
+            font-size: 1.1em;
+            position: relative;
+            z-index: 1;
+        }
+
+        .protection-features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-top: 35px;
+        }
+
+        .protection-card {
+            background: rgba(255, 255, 255, 0.08);
+            padding: 35px;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            text-align: center;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .protection-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: var(--primary-gradient);
+            opacity: 0;
+            transition: opacity 0.4s;
+        }
+
+        .protection-card:hover::before {
+            opacity: 0.1;
+        }
+
+        .protection-card:hover {
+            transform: translateY(-15px) scale(1.05);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.4);
+        }
+
+        .protection-icon {
+            font-size: 3.5em;
+            margin-bottom: 20px;
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            position: relative;
+            z-index: 1;
+        }
+
+        .protection-card h4 {
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 15px;
+            font-size: 1.5em;
+            font-weight: 700;
+            position: relative;
+            z-index: 1;
+        }
+
+        .protection-card p {
+            color: #e8e8e8;
+            line-height: 1.8;
+            font-size: 1.1em;
+            position: relative;
+            z-index: 1;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 40px 0;
+            margin-top: 60px;
+            border-top: 2px solid rgba(255, 255, 255, 0.1);
+            color: #b0b0b0;
+            background: rgba(0,0,0,0.2);
+            border-radius: 20px;
+        }
+
+        .footer p {
+            font-size: 1.1em;
+            margin: 10px 0;
+        }
+
+        /* Floating particles animation */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .particle {
+            position: absolute;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            animation: float 15s infinite linear;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 3em;
+            }
+            
+            .rules-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .container {
+                padding: 15px;
+            }
+            
+            .section {
+                padding: 25px;
+            }
+
+            .logo {
+                width: 120px;
+                height: 120px;
+                font-size: 48px;
+            }
+
+            .section h2 {
+                font-size: 2.2em;
+            }
+        }
+
+        /* Smooth scrolling */
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body>
+    <div class="particles" id="particles"></div>
+    
+    <div class="container">
+        <header class="header">
+            <div class="logo">AT</div>
+            <div class="collaboration">عمل مشترك بين Hamode و Tayrix</div>
+            <h1>Arab Town</h1>
+            <p class="subtitle">سيرفر الحياة الواقعية الأفضل في روبلوكس</p>
+        </header>
+
+        <section class="section">
+            <h2>📋 قوانين السيرفر</h2>
+            <div class="rules-grid">
+                <div class="rules-section">
+                    <h3>🗺️ قوانين الماب</h3>
+                    <div class="rule-item">
+                        <span class="rule-number">1-</span> الاحترام ثم الاحترام
+                    </div>
+                    <div class="rule-item">
+                        <span class="rule-number">2-</span> عدم السب
+                    </div>
+                    <div class="rule-item">
+                        <span class="rule-number">3-</span> النقاشات الدينية ممنوعة
+                    </div>
+                    <div class="rule-item">
+                        <span class="rule-number">4-</span> ممنوع السبام
+                    </div>
+                    <div class="rule-item">
+                        <span class="rule-number">5-</span> ممنوع ارسال محتوى غير اخلاقي
+                    </div>
+                    <div class="rule-item">
+                        <span class="rule-number">6-</span> ممنوع ارسال اشياء تروج لمحتوى +18
+                    </div>
+                    <div class="rule-item">
+                        <span class="rule-number">7-</span> ممنوع تقليد او انتحال شخصية شخص اخر
+                    </div>
+                    <div class="rule-item">
+                        <span class="rule-number">8-</span> لا تزعج الناس في المايك أو تشغل صوت عالي
+                    </div>
+                    <div class="rule-item">
+                        <span class="rule-number">9-</span> التبليغ عن الغش مطلوب للحفاظ على اللعب بدون اي تخريب
+                    </div>
+                    <div class="rule-item">
+                        <span class="rule-number">10-</span> ممنوع السب مهما كان
+                    </div>
+                    <div class="rule-item">
+                        <span class="rule-number">11-</span> اي كلام عنصري او ترويج للعنصرية ممنوع
+                    </div>
+                </div>
+
+                <div class="rules-section">
+                    <h3>💬 قوانين الديسكورد</h3>
+                    <div class="rule-item">
+                        <span class="rule-number">1-</span> الاحترام ثم الاحترام
+                    </div>
+                    <div class="rule-item">
+                        <span class="rule-number">2-</span> عدم السب
+                    </div>
+                    <div class="rule-item">
+                        <span class="rule-number">3-</span> النقاشات الدينية ممنوعة
+                    </div>
+                    <div class="rule-item">
+                        <span class="rule-number">4-</span> ممنوع السبام
+                    </div>
+                    <div class="rule-item">
+                        <span class="rule-number">5-</span> ممنوع ارسال محتوى غير اخلاقي
+                    </div>
+                    <div class="rule-item">
+                        <span class="rule-number">6-</span> ممنوع ارسال اشياء +18
+                    </div>
+                    <div class="rule-item">
+                        <span class="rule-number">7-</span> ممنوع تقليد او انتحال شخصية شخص اخر
+                    </div>
+                    <div class="rule-item">
+                        <span class="rule-number">8-</span> لا تزعج الناس في المايك أو تشغل صوت عالي
+                    </div>
+                    <div class="rule-item">
+                        <span class="rule-number">9-</span> الاسم والصورة لازم تكون محترمة
+                    </div>
+                    <div class="rule-item">
+                        <span class="rule-number">10-</span> التبليغ عن الغش مطلوب للحفاظ على اللعب بدون اي تخريب
+                    </div>
+                    <div class="rule-item">
+                        <span class="rule-number">11-</span> ممنوع السب مهما كان
+                    </div>
+                    <div class="rule-item">
+                        <span class="rule-number">12-</span> احترام اراء الاخرين
+                    </div>
+                    <div class="rule-item">
+                        <span class="rule-number">13-</span> النقاشات التي هدفها الاستفزاز ممنوعة
+                    </div>
+                    <div class="rule-item">
+                        <span class="rule-number">14-</span> اي كلام عنصري او ترويج للعنصرية ممنوع
+                    </div>
+                    <div class="rule-item">
+                        <span class="rule-number">15-</span> يمنع نشر روابط سيرفرات او اي روابط اخرى
+                    </div>
+                    <div class="rule-item">
+                        <span class="rule-number">16-</span> ممنوع السبام
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>🛡️ نظام الحماية</h2>
+            <div class="protection-features">
+                <div class="protection-card">
+                    <div class="protection-icon">🔒</div>
+                    <h4>حماية الديسكورد</h4>
+                    <p>نظام حماية متطور يراقب جميع الرسائل والأنشطة في الديسكورد لضمان بيئة آمنة ونظيفة لجميع الأعضاء</p>
+                </div>
+                <div class="protection-card">
+                    <div class="protection-icon">🗺️</div>
+                    <h4>حماية الماب</h4>
+                    <p>حماية شاملة داخل اللعبة تتضمن مراقبة السلوك ومنع الغش والتأكد من التزام الجميع بالقوانين</p>
+                </div>
+                <div class="protection-card">
+                    <div class="protection-icon">👮</div>
+                    <h4>فريق الإشراف</h4>
+                    <p>فريق مدربين ومتاحين على مدار الساعة للتعامل مع أي مخالفات أو مشاكل قد تحدث</p>
+                </div>
+                <div class="protection-card">
+                    <div class="protection-icon">⚡</div>
+                    <h4>استجابة سريعة</h4>
+                    <p>نظام تبليغ فعال يضمن الاستجابة السريعة لأي مخالفات أو مشاكل في السيرفر</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>🌟 مميزات سيرفر Arab Town</h2>
+            <div class="about-grid">
+                <div class="about-card">
+                    <h4>🏙️ مدينة متكاملة</h4>
+                    <p>مدينة عربية متكاملة بتصميم واقعي يحاكي الحياة الحقيقية مع جميع المرافق والخدمات</p>
+                </div>
+                <div class="about-card">
+                    <h4>🚗 نظام مواصلات</h4>
+                    <p>نظام مواصلات متطور يتضمن السيارات والحافلات والقطارات لتنقل سهل ومريح</p>
+                </div>
+                <div class="about-card">
+                    <h4>💼 فرص عمل متنوعة</h4>
+                    <p>مجموعة واسعة من الوظائف والمهن المتاحة للاعبين لكسب المال وبناء مستقبلهم</p>
+                </div>
+                <div class="about-card">
+                    <h4>🏠 نظام السكن</h4>
+                    <p>إمكانية شراء وتأجير المنازل والشقق وتأثيثها حسب الذوق الشخصي</p>
+                </div>
+                <div class="about-card">
+                    <h4>🛍️ التسوق والأعمال</h4>
+                    <p>مراكز تسوق ومتاجر متنوعة مع إمكانية فتح أعمال تجارية خاصة</p>
+                </div>
+                <div class="about-card">
+                    <h4>👥 مجتمع نشط</h4>
+                    <p>مجتمع عربي نشط ومترابط يوفر تجربة اجتماعية ممتعة ومفيدة</p>
+                </div>
+                <div class="about-card">
+                    <h4>🎭 أنشطة ترفيهية</h4>
+                    <p>فعاليات وأنشطة ترفيهية منتظمة تتضمن المسابقات والاحتفالات</p>
+                </div>
+                <div class="about-card">
+                    <h4>📱 نظام الهواتف</h4>
+                    <p>نظام هواتف ذكية داخل اللعبة للتواصل والوصول للخدمات المختلفة</p>
+                </div>
+                <div class="about-card">
+                    <h4>🏥 الخدمات الطبية</h4>
+                    <p>مستشفيات وعيادات طبية متاحة لتوفير الرعاية الصحية للمواطنين</p>
+                </div>
+                <div class="about-card">
+                    <h4>🎓 التعليم</h4>
+                    <p>مدارس وجامعات لتوفير التعليم والتطوير المستمر للشخصيات</p>
+                </div>
+                <div class="about-card">
+                    <h4>👮 الأمن والقانون</h4>
+                    <p>نظام شرطة وقضاء عادل يضمن الأمن والنظام في المدينة</p>
+                </div>
+                <div class="about-card">
+                    <h4>🏛️ الحكومة</h4>
+                    <p>نظام حكومي ديمقراطي يسمح للمواطنين بالمشاركة في اتخاذ القرارات</p>
+                </div>
+                <div class="about-card">
+                    <h4>💰 النظام المصرفي</h4>
+                    <p>بنوك وأنظمة مالية متطورة لإدارة الأموال والاستثمارات</p>
+                </div>
+                <div class="about-card">
+                    <h4>📺 الإعلام</h4>
+                    <p>محطات تلفزيون وإذاعة ومواقع إخبارية لنقل الأخبار والمعلومات</p>
+                </div>
+                <div class="about-card">
+                    <h4>🎪 الأحداث الخاصة</h4>
+                    <p>احتفالات ومناسبات خاصة تقام بشكل دوري لإضافة المرح والإثارة</p>
+                </div>
+                <div class="about-card">
+                    <h4>🔧 التخصيص</h4>
+                    <p>إمكانيات واسعة لتخصيص الشخصية والممتلكات حسب التفضيلات الشخصية</p>
+                </div>
+                <div class="about-card">
+                    <h4>🌍 التنوع الثقافي</h4>
+                    <p>تنوع ثقافي يعكس الثراء الحضاري للعالم العربي ويحتفي بالتراث</p>
+                </div>
+                <div class="about-card">
+                    <h4>⚽ الرياضة</h4>
+                    <p>ملاعب ومرافق رياضية متنوعة لممارسة مختلف أنواع الرياضات</p>
+                </div>
+                <div class="about-card">
+                    <h4>🎨 الفن والثقافة</h4>
+                    <p>متاحف ومعارض فنية ومراكز ثقافية لتعزيز الحس الفني والثقافي</p>
+                </div>
+                <div class="about-card">
+                    <h4>🔄 التحديثات المستمرة</h4>
+                    <p>تحديثات دورية تضيف محتوى جديد ومثير لإبقاء التجربة منعشة ومتطورة</p>
+                </div>
+            </div>
+        </section>
+
+        <footer class="footer">
+            <p>&copy; 2025 Arab Town Server - جميع الحقوق محفوظة</p>
+            <p>تطوير مشترك بين Hamode و Tayrix</p>
+        </footer>
+    </div>
+
+    <script>
+        // Create floating particles
+        function createParticles() {
+            const particles = document.getElementById('particles');
+            const particleCount = 50;
+            
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                
+                // Random size between 2px and 6px
+                const size = Math.random() * 4 + 2;
+                particle.style.width = size + 'px';
+                particle.style.height = size + 'px';
+                
+                // Random horizontal position
+                particle.style.left = Math.random() * 100 + '%';
+                
+                // Random animation delay
+                particle.style.animationDelay = Math.random() * 15 + 's';
+                
+                // Random animation duration
+                particle.style.animationDuration = (Math.random() * 10 + 10) + 's';
+                
+                particles.appendChild(particle);
+            }
+        }
+
+        // Intersection Observer for scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            createParticles();
+            
+            // Observe all sections for scroll animations
+            const sections = document.querySelectorAll('.section');
+            sections.forEach((section, index) => {
+                section.style.opacity = '0';
+                section.style.transform = 'translateY(30px)';
+                section.style.transition = `opacity 0.6s ease ${index * 0.1}s, transform 0.6s ease ${index * 0.1}s`;
+                observer.observe(section);
+            });
+        });
+
+        // Smooth hover effects for cards
+        document.querySelectorAll('.about-card, .protection-card, .rule-item').forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                card.style.transform = card.classList.contains('about-card') 
+                    ? 'translateY(-15px) rotateX(5deg)' 
+                    : card.classList.contains('protection-card')
+                    ? 'translateY(-15px) scale(1.05)'
+                    : 'translateX(-10px) scale(1.02)';
+            });
+            
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = '';
+            });
+        });
+    </script>
+</body>
+</html>
